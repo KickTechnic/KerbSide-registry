@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-13",
+  "updated": "2026-11-28",
   "councils": [
     {
       "gss": "E07000240",
@@ -17331,7 +17331,7 @@
     {
       "gss": "E07000239",
       "name": "Wyre Forest District Council",
-      "tier": 1,
+      "tier": 3,
       "inputNeeds": [
         "postcode",
         "street"
