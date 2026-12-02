@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-28",
+  "updated": "2026-12-02",
   "councils": [
     {
       "gss": "E07000240",
@@ -5286,7 +5286,7 @@
               "label"
             ]
           },
-          "scheduleUrl": "https://www.cherwell.gov.uk/homepage/129/bin-collection-search?uprn={ref}",
+          "scheduleUrl": "https://forms.cherwell.gov.uk/myaccount?uprn={ref}",
           "blockPattern": "<h3 class=\"bin-collection-tasks__heading\">(?:<span class=\"visually-hidden\">[^<]*</span>)?(?<type>[^<]+)(?:(?!</li>)[\\s\\S])*?<p class=\"bin-collection-tasks__date\">(?<date>[^<]+)</p>",
           "dateFormat": "weekday-day-ordinal-month-noyear"
         }
@@ -5793,7 +5793,7 @@
             "_triggering_element_value": "Find address"
           },
           "addressJsonPath": "[*].data",
-          "addressPattern": "<option value=\"(?<ref>[^\"]+)\">(?<label>[^<]+)</option>",
+          "addressPattern": "<option value=\"(?<ref>[^\"]+)\"[^>]*>(?<label>[^<]+)</option>",
           "resolve": [
             {
               "url": "https://www.northlanarkshire.gov.uk/bin-collection-dates",
@@ -7992,6 +7992,9 @@
             "match": "refuse",
             "type": "REFUSE"
           }
+        ],
+        "exclude": [
+          "delivery roll out"
         ]
       },
       "unpublished": [
@@ -11222,7 +11225,7 @@
             "_triggering_element_name": "postcode"
           },
           "addressJsonPath": "[*].data",
-          "addressPattern": "<option value=\"(?<ref>\\d{6,})\">(?<label>[^<]+)",
+          "addressPattern": "<option value=\"(?<ref>\\d{6,})\"[^>]*>(?<label>[^<]+)",
           "scheduleUrl": "https://www.erewash.gov.uk/bbd-whitespace/one-year-collection-dates-without-christmas?uprn={ref}",
           "blockPattern": "\"date\":\"(?<date>\\d{4}-\\d{2}-\\d{2})\"[^}]*?\"service\":\"(?<type>[^\"]+)\"",
           "dateFormat": "iso-local-date"
@@ -19217,15 +19220,15 @@
             ]
           },
           {
-            "match": "blue recycling",
+            "match": "food",
+            "type": "FOOD"
+          },
+          {
+            "match": "recycling",
             "type": "RECYCLING",
             "alsoCarries": [
               "GLASS"
             ]
-          },
-          {
-            "match": "food",
-            "type": "FOOD"
           },
           {
             "match": "landfill",
