@@ -17852,24 +17852,34 @@
                 "aura.pageURI": "/s/waste-collection-enquiry",
                 "aura.token": "null"
               },
+              "pattern": "\"UPRNString__c\":\"(?<uprn>\\d+)\""
+            },
+            {
+              "url": "https://community.westoxon.gov.uk/s/sfsites/aura?r=4&aura.FlowRuntimeConnect.startFlow=1",
+              "form": {
+                "message": "{\"actions\":[{\"id\":\"4;a\",\"descriptor\":\"aura://FlowRuntimeConnectController/ACTION$startFlow\",\"callingDescriptor\":\"UNKNOWN\",\"params\":{\"flowDevName\":\"WebFormAlloyWasteCollectionEnquiry\",\"arguments\":\"[{\\\"name\\\":\\\"vClientCode\\\",\\\"type\\\":\\\"String\\\",\\\"value\\\":\\\"WOD\\\"},{\\\"name\\\":\\\"vUPRN\\\",\\\"type\\\":\\\"String\\\",\\\"value\\\":\\\"{uprn}\\\"}]\",\"enableTrace\":false,\"enableRollbackMode\":false,\"useLatestSubflow\":false,\"isBuilderDebug\":false}}]}",
+                "aura.context": "{\"mode\":\"PROD\",\"fwuid\":\"{fwuid}\",\"app\":\"siteforce:communityApp\",\"loaded\":{\"APPLICATION@markup://siteforce:communityApp\":\"{loaded}\"},\"dn\":[],\"globals\":{},\"uad\":true}",
+                "aura.pageURI": "/s/webform",
+                "aura.token": "null"
+              },
               "pattern": "\"serializedEncodedState\":\"(?<state2>[^\"]+)\""
             },
             {
-              "url": "https://community.westoxon.gov.uk/s/sfsites/aura?r=4&aura.FlowRuntimeConnect.navigateFlow=1",
+              "url": "https://community.westoxon.gov.uk/s/sfsites/aura?r=5&aura.FlowRuntimeConnect.navigateFlow=1",
               "form": {
-                "message": "{\"actions\":[{\"id\":\"4;a\",\"descriptor\":\"aura://FlowRuntimeConnectController/ACTION$navigateFlow\",\"callingDescriptor\":\"UNKNOWN\",\"params\":{\"request\":{\"action\":\"CONTINUE_AFTER_COMMIT\",\"serializedState\":\"{state2}\",\"fields\":[],\"uiElementVisited\":false,\"enableTrace\":false,\"lcErrors\":{},\"isBuilderDebug\":false}}}]}",
+                "message": "{\"actions\":[{\"id\":\"5;a\",\"descriptor\":\"aura://FlowRuntimeConnectController/ACTION$navigateFlow\",\"callingDescriptor\":\"UNKNOWN\",\"params\":{\"request\":{\"action\":\"CONTINUE_AFTER_COMMIT\",\"serializedState\":\"{state2}\",\"fields\":[],\"uiElementVisited\":false,\"enableTrace\":false,\"lcErrors\":{},\"isBuilderDebug\":false}}}]}",
                 "aura.context": "{\"mode\":\"PROD\",\"fwuid\":\"{fwuid}\",\"app\":\"siteforce:communityApp\",\"loaded\":{\"APPLICATION@markup://siteforce:communityApp\":\"{loaded}\"},\"dn\":[],\"globals\":{},\"uad\":true}",
-                "aura.pageURI": "/s/waste-collection-enquiry",
+                "aura.pageURI": "/s/webform",
                 "aura.token": "null"
               },
               "pattern": "\"serializedEncodedState\":\"(?<state3>[^\"]+)\""
             }
           ],
-          "scheduleUrl": "https://community.westoxon.gov.uk/s/sfsites/aura?r=5&aura.FlowRuntimeConnect.navigateFlow=1",
+          "scheduleUrl": "https://community.westoxon.gov.uk/s/sfsites/aura?r=6&aura.FlowRuntimeConnect.navigateFlow=1",
           "scheduleForm": {
-            "message": "{\"actions\":[{\"id\":\"5;a\",\"descriptor\":\"aura://FlowRuntimeConnectController/ACTION$navigateFlow\",\"callingDescriptor\":\"UNKNOWN\",\"params\":{\"request\":{\"action\":\"CONTINUE_AFTER_COMMIT\",\"serializedState\":\"{state3}\",\"fields\":[],\"uiElementVisited\":false,\"enableTrace\":false,\"lcErrors\":{},\"isBuilderDebug\":false}}}]}",
+            "message": "{\"actions\":[{\"id\":\"6;a\",\"descriptor\":\"aura://FlowRuntimeConnectController/ACTION$navigateFlow\",\"callingDescriptor\":\"UNKNOWN\",\"params\":{\"request\":{\"action\":\"CONTINUE_AFTER_COMMIT\",\"serializedState\":\"{state3}\",\"fields\":[],\"uiElementVisited\":false,\"enableTrace\":false,\"lcErrors\":{},\"isBuilderDebug\":false}}}]}",
             "aura.context": "{\"mode\":\"PROD\",\"fwuid\":\"{fwuid}\",\"app\":\"siteforce:communityApp\",\"loaded\":{\"APPLICATION@markup://siteforce:communityApp\":\"{loaded}\"},\"dn\":[],\"globals\":{},\"uad\":true}",
-            "aura.pageURI": "/s/waste-collection-enquiry",
+            "aura.pageURI": "/s/webform",
             "aura.token": "null"
           },
           "errorPattern": "action not available for interview|\"state\":\"ERROR\"",
@@ -17962,24 +17972,34 @@
                 "aura.pageURI": "/s/waste-collection-enquiry",
                 "aura.token": "null"
               },
+              "pattern": "\"UPRNString__c\":\"(?<uprn>\\d+)\""
+            },
+            {
+              "url": "https://community.cotswold.gov.uk/s/sfsites/aura?r=4&aura.FlowRuntimeConnect.startFlow=1",
+              "form": {
+                "message": "{\"actions\":[{\"id\":\"4;a\",\"descriptor\":\"aura://FlowRuntimeConnectController/ACTION$startFlow\",\"callingDescriptor\":\"UNKNOWN\",\"params\":{\"flowDevName\":\"WebFormAlloyWasteCollectionEnquiry\",\"arguments\":\"[{\\\"name\\\":\\\"vClientCode\\\",\\\"type\\\":\\\"String\\\",\\\"value\\\":\\\"CDC\\\"},{\\\"name\\\":\\\"vUPRN\\\",\\\"type\\\":\\\"String\\\",\\\"value\\\":\\\"{uprn}\\\"}]\",\"enableTrace\":false,\"enableRollbackMode\":false,\"useLatestSubflow\":false,\"isBuilderDebug\":false}}]}",
+                "aura.context": "{\"mode\":\"PROD\",\"fwuid\":\"{fwuid}\",\"app\":\"siteforce:communityApp\",\"loaded\":{\"APPLICATION@markup://siteforce:communityApp\":\"{loaded}\"},\"dn\":[],\"globals\":{},\"uad\":true}",
+                "aura.pageURI": "/s/webform",
+                "aura.token": "null"
+              },
               "pattern": "\"serializedEncodedState\":\"(?<state2>[^\"]+)\""
             },
             {
-              "url": "https://community.cotswold.gov.uk/s/sfsites/aura?r=4&aura.FlowRuntimeConnect.navigateFlow=1",
+              "url": "https://community.cotswold.gov.uk/s/sfsites/aura?r=5&aura.FlowRuntimeConnect.navigateFlow=1",
               "form": {
-                "message": "{\"actions\":[{\"id\":\"4;a\",\"descriptor\":\"aura://FlowRuntimeConnectController/ACTION$navigateFlow\",\"callingDescriptor\":\"UNKNOWN\",\"params\":{\"request\":{\"action\":\"CONTINUE_AFTER_COMMIT\",\"serializedState\":\"{state2}\",\"fields\":[],\"uiElementVisited\":false,\"enableTrace\":false,\"lcErrors\":{},\"isBuilderDebug\":false}}}]}",
+                "message": "{\"actions\":[{\"id\":\"5;a\",\"descriptor\":\"aura://FlowRuntimeConnectController/ACTION$navigateFlow\",\"callingDescriptor\":\"UNKNOWN\",\"params\":{\"request\":{\"action\":\"CONTINUE_AFTER_COMMIT\",\"serializedState\":\"{state2}\",\"fields\":[],\"uiElementVisited\":false,\"enableTrace\":false,\"lcErrors\":{},\"isBuilderDebug\":false}}}]}",
                 "aura.context": "{\"mode\":\"PROD\",\"fwuid\":\"{fwuid}\",\"app\":\"siteforce:communityApp\",\"loaded\":{\"APPLICATION@markup://siteforce:communityApp\":\"{loaded}\"},\"dn\":[],\"globals\":{},\"uad\":true}",
-                "aura.pageURI": "/s/waste-collection-enquiry",
+                "aura.pageURI": "/s/webform",
                 "aura.token": "null"
               },
               "pattern": "\"serializedEncodedState\":\"(?<state3>[^\"]+)\""
             }
           ],
-          "scheduleUrl": "https://community.cotswold.gov.uk/s/sfsites/aura?r=5&aura.FlowRuntimeConnect.navigateFlow=1",
+          "scheduleUrl": "https://community.cotswold.gov.uk/s/sfsites/aura?r=6&aura.FlowRuntimeConnect.navigateFlow=1",
           "scheduleForm": {
-            "message": "{\"actions\":[{\"id\":\"5;a\",\"descriptor\":\"aura://FlowRuntimeConnectController/ACTION$navigateFlow\",\"callingDescriptor\":\"UNKNOWN\",\"params\":{\"request\":{\"action\":\"CONTINUE_AFTER_COMMIT\",\"serializedState\":\"{state3}\",\"fields\":[],\"uiElementVisited\":false,\"enableTrace\":false,\"lcErrors\":{},\"isBuilderDebug\":false}}}]}",
+            "message": "{\"actions\":[{\"id\":\"6;a\",\"descriptor\":\"aura://FlowRuntimeConnectController/ACTION$navigateFlow\",\"callingDescriptor\":\"UNKNOWN\",\"params\":{\"request\":{\"action\":\"CONTINUE_AFTER_COMMIT\",\"serializedState\":\"{state3}\",\"fields\":[],\"uiElementVisited\":false,\"enableTrace\":false,\"lcErrors\":{},\"isBuilderDebug\":false}}}]}",
             "aura.context": "{\"mode\":\"PROD\",\"fwuid\":\"{fwuid}\",\"app\":\"siteforce:communityApp\",\"loaded\":{\"APPLICATION@markup://siteforce:communityApp\":\"{loaded}\"},\"dn\":[],\"globals\":{},\"uad\":true}",
-            "aura.pageURI": "/s/waste-collection-enquiry",
+            "aura.pageURI": "/s/webform",
             "aura.token": "null"
           },
           "errorPattern": "action not available for interview|\"state\":\"ERROR\"",
@@ -18069,24 +18089,34 @@
                 "aura.pageURI": "/s/waste-collection-enquiry",
                 "aura.token": "null"
               },
+              "pattern": "\"UPRNString__c\":\"(?<uprn>\\d+)\""
+            },
+            {
+              "url": "https://community.fdean.gov.uk/s/sfsites/aura?r=4&aura.FlowRuntimeConnect.startFlow=1",
+              "form": {
+                "message": "{\"actions\":[{\"id\":\"4;a\",\"descriptor\":\"aura://FlowRuntimeConnectController/ACTION$startFlow\",\"callingDescriptor\":\"UNKNOWN\",\"params\":{\"flowDevName\":\"WebFormAlloyWasteCollectionEnquiry\",\"arguments\":\"[{\\\"name\\\":\\\"vClientCode\\\",\\\"type\\\":\\\"String\\\",\\\"value\\\":\\\"FOD\\\"},{\\\"name\\\":\\\"vUPRN\\\",\\\"type\\\":\\\"String\\\",\\\"value\\\":\\\"{uprn}\\\"}]\",\"enableTrace\":false,\"enableRollbackMode\":false,\"useLatestSubflow\":false,\"isBuilderDebug\":false}}]}",
+                "aura.context": "{\"mode\":\"PROD\",\"fwuid\":\"{fwuid}\",\"app\":\"siteforce:communityApp\",\"loaded\":{\"APPLICATION@markup://siteforce:communityApp\":\"{loaded}\"},\"dn\":[],\"globals\":{},\"uad\":true}",
+                "aura.pageURI": "/s/webform",
+                "aura.token": "null"
+              },
               "pattern": "\"serializedEncodedState\":\"(?<state2>[^\"]+)\""
             },
             {
-              "url": "https://community.fdean.gov.uk/s/sfsites/aura?r=4&aura.FlowRuntimeConnect.navigateFlow=1",
+              "url": "https://community.fdean.gov.uk/s/sfsites/aura?r=5&aura.FlowRuntimeConnect.navigateFlow=1",
               "form": {
-                "message": "{\"actions\":[{\"id\":\"4;a\",\"descriptor\":\"aura://FlowRuntimeConnectController/ACTION$navigateFlow\",\"callingDescriptor\":\"UNKNOWN\",\"params\":{\"request\":{\"action\":\"CONTINUE_AFTER_COMMIT\",\"serializedState\":\"{state2}\",\"fields\":[],\"uiElementVisited\":false,\"enableTrace\":false,\"lcErrors\":{},\"isBuilderDebug\":false}}}]}",
+                "message": "{\"actions\":[{\"id\":\"5;a\",\"descriptor\":\"aura://FlowRuntimeConnectController/ACTION$navigateFlow\",\"callingDescriptor\":\"UNKNOWN\",\"params\":{\"request\":{\"action\":\"CONTINUE_AFTER_COMMIT\",\"serializedState\":\"{state2}\",\"fields\":[],\"uiElementVisited\":false,\"enableTrace\":false,\"lcErrors\":{},\"isBuilderDebug\":false}}}]}",
                 "aura.context": "{\"mode\":\"PROD\",\"fwuid\":\"{fwuid}\",\"app\":\"siteforce:communityApp\",\"loaded\":{\"APPLICATION@markup://siteforce:communityApp\":\"{loaded}\"},\"dn\":[],\"globals\":{},\"uad\":true}",
-                "aura.pageURI": "/s/waste-collection-enquiry",
+                "aura.pageURI": "/s/webform",
                 "aura.token": "null"
               },
               "pattern": "\"serializedEncodedState\":\"(?<state3>[^\"]+)\""
             }
           ],
-          "scheduleUrl": "https://community.fdean.gov.uk/s/sfsites/aura?r=5&aura.FlowRuntimeConnect.navigateFlow=1",
+          "scheduleUrl": "https://community.fdean.gov.uk/s/sfsites/aura?r=6&aura.FlowRuntimeConnect.navigateFlow=1",
           "scheduleForm": {
-            "message": "{\"actions\":[{\"id\":\"5;a\",\"descriptor\":\"aura://FlowRuntimeConnectController/ACTION$navigateFlow\",\"callingDescriptor\":\"UNKNOWN\",\"params\":{\"request\":{\"action\":\"CONTINUE_AFTER_COMMIT\",\"serializedState\":\"{state3}\",\"fields\":[],\"uiElementVisited\":false,\"enableTrace\":false,\"lcErrors\":{},\"isBuilderDebug\":false}}}]}",
+            "message": "{\"actions\":[{\"id\":\"6;a\",\"descriptor\":\"aura://FlowRuntimeConnectController/ACTION$navigateFlow\",\"callingDescriptor\":\"UNKNOWN\",\"params\":{\"request\":{\"action\":\"CONTINUE_AFTER_COMMIT\",\"serializedState\":\"{state3}\",\"fields\":[],\"uiElementVisited\":false,\"enableTrace\":false,\"lcErrors\":{},\"isBuilderDebug\":false}}}]}",
             "aura.context": "{\"mode\":\"PROD\",\"fwuid\":\"{fwuid}\",\"app\":\"siteforce:communityApp\",\"loaded\":{\"APPLICATION@markup://siteforce:communityApp\":\"{loaded}\"},\"dn\":[],\"globals\":{},\"uad\":true}",
-            "aura.pageURI": "/s/waste-collection-enquiry",
+            "aura.pageURI": "/s/webform",
             "aura.token": "null"
           },
           "errorPattern": "action not available for interview|\"state\":\"ERROR\"",
