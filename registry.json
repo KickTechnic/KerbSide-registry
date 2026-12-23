@@ -5169,7 +5169,9 @@
               "addressLines"
             ]
           },
-          "scheduleUrl": "https://liverpool.gov.uk/Bins/BinDatesTable?UPRN={ref}",
+          "schedulePrimeUrl": "https://liverpool.gov.uk/bins-and-recycling/bin-collections/",
+          "schedulePrimePattern": "name=\"HideGreenBin\"[^>]*value=\"(?<hideGreen>[^\"]*)\"[\\s\\S]*?name=\"GreenBinFromDate\"[^>]*value=\"(?<greenFrom>[^\"]*)\"[\\s\\S]*?name=\"GreenBinToDate\"[^>]*value=\"(?<greenTo>[^\"]*)\"",
+          "scheduleUrl": "https://liverpool.gov.uk/Bins/BinDatesTable?UPRN={ref}&CalendarFolderId=&HideGreenBin={hideGreen}&showTable=True&GreenBinFromDate={greenFrom}&GreenBinToDate={greenTo}",
           "blockPattern": "<th scope=\"row\">\\s*<span[^>]*>\\s*(?<type>[^<]*[^<\\s])\\s*</span>\\s*</th>(?<body>[\\s\\S]*?)</tr>",
           "datePattern": "<div class=\"bindate\">\\s*(?<date>[^<]*[^<\\s])\\s*</div>",
           "dateFormat": "weekday-day-ordinal-month-noyear-relative"
@@ -12596,7 +12598,7 @@
           "addressUrl": "https://myvale.valeofglamorgan.gov.uk/getdata.aspx?RequestType=LocationSearch&location={postcode}&pagesize=100&startnum=1&gettotals=false&type=json",
           "addressPattern": "\\[\\s*\"(?<ref>\\d+)\", \"[^\"]*\", \"[^\"]*\", \"[^\"]*\", \"[^\"]*\", \"[^\"]*\", \"[^\"]*\", \"(?<label>[^\"]+)\"",
           "scheduleUrl": "https://myvale.valeofglamorgan.gov.uk/getdata.aspx?RequestType=LocalInfo&ms=ValeOfGlamorgan/AllMaps&group=Waste%7Cnew_refuse&type=jsonp&callback=AddressInfoCallback&uid={ref}",
-          "blockPattern": "\"(?<type>residual|greenwaste)nextcollectiondate\":\"[A-Za-z]+ +(?<date>\\d{1,2} [A-Za-z]+)\"",
+          "blockPattern": "\"(?<type>residual|greenwaste(?=nextcollectiondate\":\"[A-Za-z]+ +\\d{1,2} (?!December|January|February)))nextcollectiondate\":\"[A-Za-z]+ +(?<date>\\d{1,2} [A-Za-z]+)\"",
           "dateFormat": "weekday-day-ordinal-month-noyear",
           "weekCodes": [
             {
