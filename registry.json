@@ -19440,9 +19440,6 @@
       "gss": "N09000010",
       "name": "Newry, Mourne and Down District Council",
       "tier": 1,
-      "holidayPolicy": {
-        "mode": "NONE"
-      },
       "inputNeeds": [
         "postcode"
       ],
@@ -19528,11 +19525,7 @@
                 "Z2": 2
               }
             }
-          ],
-          "movedDates": {
-            "2026-12-25": "2026-12-28",
-            "2027-01-01": "2027-01-04"
-          }
+          ]
         }
       }
     },
