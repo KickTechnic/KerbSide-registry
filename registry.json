@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-02",
+  "updated": "2026-12-23",
   "councils": [
     {
       "gss": "E07000240",
@@ -3845,7 +3845,7 @@
     {
       "gss": "E06000051",
       "name": "Shropshire Council",
-      "tier": 1,
+      "tier": 3,
       "inputNeeds": [
         "postcode"
       ],
@@ -6092,48 +6092,46 @@
       "streams": {
         "matches": [
           {
-            "match": "food",
-            "type": "FOOD"
-          },
-          {
-            "match": "greenwaste",
+            "match": "garden",
             "type": "GARDEN",
             "color": "#B5651D"
+          },
+          {
+            "match": "food",
+            "type": "FOOD"
           },
           {
             "match": "paper",
             "type": "PAPER"
           },
           {
-            "match": "glass, tins and plastics",
+            "match": "glass, metals and plastics",
             "type": "RECYCLING"
           },
           {
-            "match": "refuse",
+            "match": "general waste",
             "type": "REFUSE",
             "color": "#800020"
           }
         ],
         "optInMatch": [
-          "greenwaste"
-        ],
-        "exclude": [
-          "internal - small"
+          "garden"
         ]
       },
+      "unpublished": [
+        {
+          "type": "FOOD",
+          "name": "Food waste",
+          "intervalWeeks": 1,
+          "onCollectionDay": true,
+          "source": "https://blackburn.gov.uk/waste-collection-schedule"
+        }
+      ],
       "platform": {
-        "kind": "json-rows",
+        "kind": "localgov-waste",
         "version": 1,
-        "jsonRows": {
-          "addressUrl": "https://mybins.blackburn.gov.uk/api/mybins/getproperties?text={postcode}",
-          "addressRowsPath": "[*]",
-          "addressLabelPath": "FullAddress",
-          "addressRefPath": "UPRN",
-          "scheduleUrl": "https://mybins.blackburn.gov.uk/api/mybins/getbincollectiondays?uprn={ref}&month={month}&year={year}",
-          "scheduleRowsPath": "BinCollectionDays[*][*]",
-          "typePath": "BinType",
-          "datePath": "CollectionDate",
-          "nextDatePath": "NextScheduledCollectionDate",
+        "localGovWaste": {
+          "baseUrl": "https://blackburn.gov.uk/waste-collection-schedule",
           "dateFormat": "iso-local-date"
         }
       }
@@ -6186,7 +6184,7 @@
             ]
           },
           "scheduleUrl": "https://www.huntingdonshire.gov.uk/refuse-calendar/results?uprn={ref}",
-          "blockPattern": "<tr class=\"month-name\"><th[^>]*>(?<month>[A-Za-z]+)</th>|<td class=\"(?<type>[a-z]+(?:-[a-z]+)*)\">(?<day>\\d{1,2})</td>",
+          "blockPattern": "<tr class=\"month-name\"><th[^>]*>(?<month>[A-Za-z]+)</th>|<td class=\"(?<type>[a-z]+(?:-[a-z]+)*)\"[^>]*>(?<day>\\d{1,2})</td>",
           "dateTemplate": "{day} {month}",
           "dateFormat": "weekday-day-ordinal-month-noyear",
           "typeSplit": "-and-"
@@ -6242,7 +6240,7 @@
         "version": 1,
         "htmlRegex": {
           "addressUrl": "https://www.renfrewshire.gov.uk/bins-and-recycling/bin-collection/bin-collection-calendar/check-your-bin-collection-day/find?postcode={postcode}",
-          "addressPattern": "<option value=\"(?<ref>\\d{6,})\">(?<label>[^<]+)</option>",
+          "addressPattern": "<option value=\"(?<ref>\\d{6,})\"\\s*>(?<label>[^<]+)</option>",
           "scheduleUrl": "https://www.renfrewshire.gov.uk/bins-and-recycling/bin-collection/bin-collection-calendar/check-your-bin-collection-day/view/{ref}",
           "blockPattern": "\\{\"Name\":\"(?<type>[^\"]+)\"[^{}]*\"ScheduledStart\":\"(?<date>\\d{4}-\\d{2}-\\d{2})",
           "dateFormat": "iso-local-date"
@@ -7254,6 +7252,10 @@
           },
           {
             "match": "food",
+            "type": "FOOD"
+          },
+          {
+            "match": "caddy",
             "type": "FOOD"
           },
           {
@@ -8412,7 +8414,7 @@
           "addressJsonPath": "result",
           "addressPattern": "<a href=\"/property/(?<ref>\\d+)\">(?<label>[^<]+)<",
           "scheduleUrl": "https://bridgendportal.azurewebsites.net/property/{ref}",
-          "blockPattern": "toggle-events[^>]*>(?<type>[^<]+)</a>[\\s\\S]*?<div>(?<every>[^<]+)</div>(?<body>[\\s\\S]*?)</tr>",
+          "blockPattern": "toggle-events[^>]*>(?<type>[^<]+)</a>[\\s\\S]*?<div>(?<every>[^<]*)</div>(?<body>[\\s\\S]*?)</tr>",
           "cadence": [
             {
               "match": "(?i)every other week",
@@ -14278,7 +14280,7 @@
           "addressPattern": "<a href=\"/bins-rubbish-recycling/collection-dates/(?<ref>\\d+)\">(?<label>[^<]+)</a>",
           "addressNextPattern": "<a href=\"(?<next>[^\"]+)\" title=\"Go to next page\" rel=\"next\">",
           "scheduleUrl": "https://www.eaststaffsbc.gov.uk/bins-rubbish-recycling/collection-dates/{ref}",
-          "blockPattern": "(?:<span class=\"subtitle\">[^<]*</span>|<li>)\\s*(?<date>[A-Za-z]+, \\d{1,2}[a-z]{2} [A-Za-z]+)\\s*(?:</h2>)?\\s*<ul class=\"containers\">(?<body>[\\s\\S]*?)</ul>",
+          "blockPattern": "(?:<span class=\"subtitle\">[^<]*</span>|<li>)\\s*(?<date>[A-Za-z]+, \\d{1,2}[a-z]{2} [A-Za-z]+)\\s*(?:</h2>)?\\s*(?:<div class=\"bin-calendar-alert\">[^<]*</div>\\s*)?<ul class=\"containers\">(?<body>[\\s\\S]*?)</ul>",
           "typePattern": "field__item\">(?<type>[^<]+)</div>",
           "dateFormat": "weekday-day-ordinal-month-noyear"
         }
@@ -15088,18 +15090,16 @@
         "htmlRegex": {
           "xhr": true,
           "addressPrimeUrl": "https://waste.southhams.gov.uk/mycollections",
-          "addressPrimePattern": "name=\"fcc_session_token\" value=\"(?<token>[^\"]+)\"",
+          "addressPrimePattern": "id=\"wdshInit\"",
           "addressUrl": "https://waste.southhams.gov.uk/ajaxprocessor/getaddresses",
           "addressForm": {
-            "postcode": "{postcode}",
-            "fcc_session_token": "{token}"
+            "postcode": "{postcode}"
           },
           "addressPattern": "\\[\"(?<ref>\\d+)\",\"(?<label>[^\"]+)\"\\]",
           "schedulePrimeUrl": "https://waste.southhams.gov.uk/mycollections",
-          "schedulePrimePattern": "name=\"fcc_session_token\" value=\"(?<token>[^\"]+)\"",
+          "schedulePrimePattern": "id=\"wdshInit\"",
           "scheduleUrl": "https://waste.southhams.gov.uk/mycollections/getcollectiondetails",
           "scheduleForm": {
-            "fcc_session_token": "{token}",
             "uprn": "{ref}"
           },
           "blockPattern": "<h3>(?<type>[^<]+)<\\\\?/h3>(?:(?:(?!<h3>)[\\s\\S])*?collection is <b>(?<every>[^<]+)<\\\\?/b>)?(?:(?!<h3>)[\\s\\S])*?next scheduled collection is <b>(?:to(?:day|morrow), )?(?<date>[^<]+)<",
@@ -19163,7 +19163,7 @@
           },
           "scheduleUrl": "https://ardsandnorthdownbincalendar.azurewebsites.net/api/calendarhtml/{ref}",
           "scheduleJsonPath": "calendarHTML",
-          "blockPattern": "<strong>(?<type>[^<]+)</strong>: (?<date>Today|Tomorrow|[A-Z][a-z]{2} \\d{1,2} [A-Z][a-z]{2})(?<every> then every [^<]*)?<br>",
+          "blockPattern": "<strong>(?<type>[^<]+)</strong>: (?<date>Today|Tomorrow|[A-Z][a-z]{2} \\d{1,2} [A-Z][a-z]{2})(?:\\s*\\([^()<]*\\)\\s*)?(?<every> then every [^<]*)?<br>",
           "cadence": [
             {
               "match": "(?i)every\\s+(?:alternate|other)\\b",
@@ -19262,6 +19262,24 @@
           },
           {
             "match": "landfill",
+            "type": "REFUSE"
+          },
+          {
+            "match": "brown",
+            "type": "GARDEN",
+            "alsoCarries": [
+              "FOOD"
+            ]
+          },
+          {
+            "match": "blue",
+            "type": "RECYCLING",
+            "alsoCarries": [
+              "GLASS"
+            ]
+          },
+          {
+            "match": "black",
             "type": "REFUSE"
           }
         ]
@@ -19384,7 +19402,7 @@
           },
           "scheduleUrl": "https://midulsterbincalendar.azurewebsites.net/api/calendarhtml/{ref}",
           "scheduleJsonPath": "calendarHTML",
-          "blockPattern": "<strong>(?<type>[^<]+)</strong>: (?<date>Today|Tomorrow|[A-Z][a-z]{2} \\d{1,2} [A-Z][a-z]{2})(?<every> then every [^<]*)?<br>",
+          "blockPattern": "<strong>(?<type>[^<]+)</strong>: (?<date>Today|Tomorrow|[A-Z][a-z]{2} \\d{1,2} [A-Z][a-z]{2})(?:\\s*\\([^()<]*\\)\\s*)?(?<every> then every [^<]*)?<br>",
           "cadence": [
             {
               "match": "(?i)every\\s+(?:alternate|other)\\b",
