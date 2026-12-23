@@ -12352,6 +12352,7 @@
           "addressPattern": "<a href=\"/BinCollections/GetBins\\?uprn=(?<ref>\\d+)\">(?<label>[^<]+)</a>",
           "scheduleUrl": "https://cag.walsall.gov.uk/BinCollections/GetBins?uprn={ref}",
           "scheduleLinkPattern": "<a class=\"select-bin\" href=\"(?<link>/BinCollections/Details\\?[^\"]+)\"",
+          "scheduleLinkOptional": "garden%20waste",
           "blockPattern": "Bin collection schedule for (?<type>[^<]+)</h1>(?<body>[\\s\\S]*?)</table>",
           "datePattern": "<td>[^<\\d]*(?<date>\\d{2}/\\d{2}/\\d{4})[^<]*</td>",
           "dateFormat": "dd/MM/yyyy"
@@ -15102,7 +15103,7 @@
           "scheduleForm": {
             "uprn": "{ref}"
           },
-          "blockPattern": "<h3>(?<type>[^<]+)<\\\\?/h3>(?:(?:(?!<h3>)[\\s\\S])*?collection is <b>(?<every>[^<]+)<\\\\?/b>)?(?:(?!<h3>)[\\s\\S])*?next scheduled collection is <b>(?:to(?:day|morrow), )?(?<date>[^<]+)<",
+          "blockPattern": "<h3>(?<type>[^<]+)<\\\\?/h3>(?:(?:(?!<h3>)[\\s\\S])*?collection is <b>(?<every>[^<]+)<\\\\?/b>(?: on a <b>(?<weekday>[A-Za-z]+)<\\\\?/b>)?)?(?:(?!<h3>)[\\s\\S])*?next scheduled collection is <b>(?:to(?:day|morrow), )?(?<date>[^<]+)<",
           "cadence": [
             {
               "match": "Weekly",
@@ -15166,7 +15167,7 @@
             "fcc_session_token": "{token}",
             "uprn": "{ref}"
           },
-          "blockPattern": "<h3>(?<type>[^<]+)<\\\\?/h3>(?:(?:(?!<h3>)[\\s\\S])*?collection is <b>(?<every>[^<]+)<\\\\?/b>)?(?:(?!<h3>)[\\s\\S])*?next scheduled collection is <b>(?:to(?:day|morrow), )?(?<date>[^<]+)<",
+          "blockPattern": "<h3>(?<type>[^<]+)<\\\\?/h3>(?:(?:(?!<h3>)[\\s\\S])*?collection is <b>(?<every>[^<]+)<\\\\?/b>(?: on a <b>(?<weekday>[A-Za-z]+)<\\\\?/b>)?)?(?:(?!<h3>)[\\s\\S])*?next scheduled collection is <b>(?:to(?:day|morrow), )?(?<date>[^<]+)<",
           "typeSplit": " and ",
           "cadence": [
             {
@@ -19057,7 +19058,7 @@
             "ctl00$MainContent$lstAddresses": "{ref}",
             "ctl00$MainContent$SelectAddress_button": "Select address"
           },
-          "blockPattern": "<tr>[^<]*<td>(?<type>[^<]+)</td><td>[^<]*</td><td>(?<every>[^<]*)</td><td>(?<date>[^<]+)</td>",
+          "blockPattern": "<tr>[^<]*<td>(?<type>[^<]+)</td><td>(?<weekday>[^<]*)</td><td>(?<every>[^<]*)</td><td>(?<date>[^<]+)</td>",
           "cadence": [
             {
               "match": "(?i)^fortnightly$",
@@ -19163,7 +19164,7 @@
           },
           "scheduleUrl": "https://ardsandnorthdownbincalendar.azurewebsites.net/api/calendarhtml/{ref}",
           "scheduleJsonPath": "calendarHTML",
-          "blockPattern": "<strong>(?<type>[^<]+)</strong>: (?<date>Today|Tomorrow|[A-Z][a-z]{2} \\d{1,2} [A-Z][a-z]{2})(?:\\s*\\([^()<]*\\)\\s*)?(?<every> then every [^<]*)?<br>",
+          "blockPattern": "<strong>(?<type>[^<]+)</strong>: (?<date>Today|Tomorrow|[A-Z][a-z]{2} \\d{1,2} [A-Z][a-z]{2})(?:\\s*\\([^()<]*\\)\\s*)?(?<every> then every [^<]*?(?<weekday>(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*)?)?<br>",
           "cadence": [
             {
               "match": "(?i)every\\s+(?:alternate|other)\\b",
@@ -19402,7 +19403,7 @@
           },
           "scheduleUrl": "https://midulsterbincalendar.azurewebsites.net/api/calendarhtml/{ref}",
           "scheduleJsonPath": "calendarHTML",
-          "blockPattern": "<strong>(?<type>[^<]+)</strong>: (?<date>Today|Tomorrow|[A-Z][a-z]{2} \\d{1,2} [A-Z][a-z]{2})(?:\\s*\\([^()<]*\\)\\s*)?(?<every> then every [^<]*)?<br>",
+          "blockPattern": "<strong>(?<type>[^<]+)</strong>: (?<date>Today|Tomorrow|[A-Z][a-z]{2} \\d{1,2} [A-Z][a-z]{2})(?:\\s*\\([^()<]*\\)\\s*)?(?<every> then every [^<]*?(?<weekday>(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*)?)?<br>",
           "cadence": [
             {
               "match": "(?i)every\\s+(?:alternate|other)\\b",
